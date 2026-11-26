@@ -1,0 +1,70 @@
+{
+  "scanned_at": "2026-11-26T09:18:49.541285+00:00",
+  "certificates": [
+    {
+      "name": "app",
+      "cn": "app.maple.local",
+      "serial": "1000",
+      "issuer": "CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",
+      "not_after": "2027-02-24 09:18 UTC",
+      "days_left": 90.0,
+      "status": "OK",
+      "owner": "lab-ca",
+      "action": "",
+      "status_after": "OK",
+      "days_left_after": 90.0
+    },
+    {
+      "name": "legacy-portal",
+      "cn": "legacy-portal.maple.local",
+      "serial": "1002",
+      "issuer": "CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",
+      "not_after": "2026-11-24 09:18 UTC",
+      "days_left": -2.0,
+      "status": "EXPIRED",
+      "owner": "lab-ca",
+      "action": "AUTO-RENEWED: re-keyed, new serial 1004, old pair archived",
+      "status_after": "OK",
+      "days_left_after": 90.0
+    },
+    {
+      "name": "old-intranet",
+      "cn": "old-intranet.maple.local",
+      "serial": "1003",
+      "issuer": "CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",
+      "not_after": "2027-02-24 09:18 UTC",
+      "days_left": 90.0,
+      "status": "REVOKED",
+      "owner": "lab-ca",
+      "action": "INCIDENT: revoked cert still deployed - remove and investigate (no auto-renew)",
+      "status_after": "REVOKED",
+      "days_left_after": 90.0
+    },
+    {
+      "name": "payments-api",
+      "cn": "payments-api.maple.local",
+      "serial": "1001",
+      "issuer": "CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",
+      "not_after": "2026-12-01 09:18 UTC",
+      "days_left": 5.0,
+      "status": "CRITICAL",
+      "owner": "lab-ca",
+      "action": "AUTO-RENEWED: re-keyed, new serial 1005, old pair archived",
+      "status_after": "OK",
+      "days_left_after": 90.0
+    },
+    {
+      "name": "vault-api",
+      "cn": "vault-api.maple.local",
+      "serial": "3648846D24887FAABE8F1686A3B89743E3DEDC42",
+      "issuer": "CN=Maple Vault Issuing CA",
+      "not_after": "2026-11-27 09:18 UTC",
+      "days_left": 1.0,
+      "status": "CRITICAL",
+      "owner": "external",
+      "action": "TICKET: renew via owning platform (e.g. Vault PKI)",
+      "status_after": "CRITICAL",
+      "days_left_after": 1.0
+    }
+  ]
+}

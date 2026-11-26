@@ -1,0 +1,254 @@
+Maple Crypto Ops Lab - run started 2026-11-26T09:18:14Z on Linux 6.18.58.1-microsoft-standard-WSL2
+
+[1;34m=== Phase 0: Install tools ===[0m
+[0;36m--> Installing: softhsm2 opensc jq[0m
+Selecting previously unselected package libusb-1.0-0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35926 files and directories currently installed.)
+Preparing to unpack .../00-libusb-1.0-0_2%3a1.0.29-2build1_amd64.deb ...
+Unpacking libusb-1.0-0:amd64 (2:1.0.29-2build1) ...
+Selecting previously unselected package libccid.
+Preparing to unpack .../01-libccid_1.7.1-1_amd64.deb ...
+Unpacking libccid (1.7.1-1) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../02-libpcsclite1_2.4.1-1_amd64.deb ...
+Unpacking libpcsclite1:amd64 (2.4.1-1) ...
+Selecting previously unselected package pcscd.
+Preparing to unpack .../03-pcscd_2.4.1-1_amd64.deb ...
+Unpacking pcscd (2.4.1-1) ...
+Selecting previously unselected package libonig5:amd64.
+Preparing to unpack .../04-libonig5_6.9.10-1build1_amd64.deb ...
+Unpacking libonig5:amd64 (6.9.10-1build1) ...
+Selecting previously unselected package libjq1:amd64.
+Preparing to unpack .../05-libjq1_1.8.1-4ubuntu2_amd64.deb ...
+Unpacking libjq1:amd64 (1.8.1-4ubuntu2) ...
+Selecting previously unselected package jq.
+Preparing to unpack .../06-jq_1.8.1-4ubuntu2_amd64.deb ...
+Unpacking jq (1.8.1-4ubuntu2) ...
+Selecting previously unselected package libeac3:amd64.
+Preparing to unpack .../07-libeac3_1.1.2+ds+git20220117+453c3d6b03a0-1.1build3_amd64.deb ...
+Unpacking libeac3:amd64 (1.1.2+ds+git20220117+453c3d6b03a0-1.1build3) ...
+Selecting previously unselected package opensc-pkcs11:amd64.
+Preparing to unpack .../08-opensc-pkcs11_0.27.0~rc1-1_amd64.deb ...
+Unpacking opensc-pkcs11:amd64 (0.27.0~rc1-1) ...
+Selecting previously unselected package opensc.
+Preparing to unpack .../09-opensc_0.27.0~rc1-1_amd64.deb ...
+Unpacking opensc (0.27.0~rc1-1) ...
+Selecting previously unselected package softhsm2-common.
+Preparing to unpack .../10-softhsm2-common_2.6.1-3_amd64.deb ...
+Unpacking softhsm2-common (2.6.1-3) ...
+Selecting previously unselected package libsofthsm2.
+Preparing to unpack .../11-libsofthsm2_2.6.1-3_amd64.deb ...
+Unpacking libsofthsm2 (2.6.1-3) ...
+Selecting previously unselected package softhsm2.
+Preparing to unpack .../12-softhsm2_2.6.1-3_amd64.deb ...
+Unpacking softhsm2 (2.6.1-3) ...
+Setting up softhsm2-common (2.6.1-3) ...
+Creating config file /etc/softhsm/softhsm2.conf with new version
+Setting up libeac3:amd64 (1.1.2+ds+git20220117+453c3d6b03a0-1.1build3) ...
+Setting up opensc-pkcs11:amd64 (0.27.0~rc1-1) ...
+Setting up libpcsclite1:amd64 (2.4.1-1) ...
+Setting up libusb-1.0-0:amd64 (2:1.0.29-2build1) ...
+Setting up libonig5:amd64 (6.9.10-1build1) ...
+Setting up libsofthsm2 (2.6.1-3) ...
+Setting up softhsm2 (2.6.1-3) ...
+Setting up libccid (1.7.1-1) ...
+[0;1;31mA dependency job for pcscd.service failed. See 'journalctl -xe' for details.[0m
+invoke-rc.d: initscript pcscd, action "restart" failed.
+○ pcscd.service - PC/SC Smart Card Daemon
+     Loaded: loaded (]8;;file://DESKTOP-NATABER/usr/lib/systemd/system/pcscd.service\/usr/lib/systemd/system/pcscd.service]8;;\; indirect; preset: [0;1;32menabled[0m)
+     Active: inactive (dead)
+TriggeredBy: [0;1;31m×[0m pcscd.socket
+       Docs: ]8;;man:pcscd(8)\man:pcscd(8)]8;;\
+
+Nov 26 04:18:20 DESKTOP-NATABER systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mDependency failed for pcscd.service - PC/SC Smart Card Daemon.[0m
+Nov 26 04:18:20 DESKTOP-NATABER systemd[1]: [0;1;39m[0;1;31m[0;1;39mpcscd.service: Job pcscd.service/start failed with result 'dependency'.[0m
+Setting up libjq1:amd64 (1.8.1-4ubuntu2) ...
+Setting up opensc (0.27.0~rc1-1) ...
+Setting up pcscd (2.4.1-1) ...
+Creating group 'pcscd' with GID 985.
+Creating user 'pcscd' (PC/SC Smart Card Daemon) with UID 985 and GID 985.
+Created symlink '/etc/systemd/system/sockets.target.wants/pcscd.socket' → '/usr/lib/systemd/system/pcscd.socket'.
+pcscd.service is a disabled or a static unit, not starting it.
+Setting up jq (1.8.1-4ubuntu2) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.3) ...
+[0;36m--> Installing HashiCorp Vault from the official HashiCorp apt repository[0m
+Selecting previously unselected package vault.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 36167 files and directories currently installed.)
+Preparing to unpack .../vault_2.2.2-1_amd64.deb ...
+Unpacking vault (2.2.2-1) ...
+Setting up vault (2.2.2-1) ...
+Generating Vault TLS key and self-signed certificate...
+.+..........+++++++++++++++++++++++++++++++++++++++++++++*..+...........+....+...+...+.....+...+.+.....+.+.....+...+++++++++++++++++++++++++++++++++++++++++++++*.....+.........+........+......+.......+..+.......+...+......+.....+............+.........+...+....................................+.......+...+..+............+......+..................................+..+......+...+.......+...+.....+......+....+......+..............+.+...+...+..+..........+......+.........+...+..+.......+.....+...+..........+......+..+....+..............+............+...+.......+............+.................+.+..+...............................+.....+.......+.................+............+..........+..............+......+......+............+.+..+....+........+......+.......+.........+......+..+...+......................+..+.+........+.......+.........+...+......+.................+..........+..+..................+....+...+............+...........+.............+.........+...........+.......+........+.......+..+............+.+............+..+..........+.........+..+.................................+............+...+.......+........................+........+......+.......+...+..+.......+.....+.+...........+.........+....+......+......+.....+..........+...........+...+......+...............+....+.....+....+...+..................+...............+.....+......+.+...+.....+...................+...+..+......+.+...+........+...+..........+++++
+...+.........+++++++++++++++++++++++++++++++++++++++++++++*.....+.+++++++++++++++++++++++++++++++++++++++++++++*...........+......+..+.......+...........+................+...+..+.+..+......+.......+.........+........+...+...........................+...+............+.+..+..........+............+......+..............+.+..+....+.....+.........+.+.........+..+..........+...+....................+....+...........+...............+.........+...+...+......+.+.....+....+...+..+....+.....................+.....+.............+...+.....+...+.+...+....................+.......+...+...+.....+...............+.............+.................+....+........+.+.........+......+...........+...+...+.........+.+..+.......+.....+......+.......+......+..+.........+...................+.....+....+......+...........+.........+....+.....................+.........+..+.+.........+.....+...+.+......+...+......+............+...............+..+.......+..............+......+....+..+......................+..+...+..........+......+......+.....+.+...+..............+.......+........+......+.+.....+.+........+....+...............+......+..+..........+........+..........+...........+.+..+...+..................+......+....+..+...+............+....+...+.....+......+.+...+........+...................+.....+.+.................+...+.......+..+................+...+..+....+.....+......+...................+...+.....................+.........+..+.+............+..+......+...+....+++++
+-----
+Vault TLS key and self-signed certificate have been generated in '/opt/vault/tls'.
+[0;36m--> Tool versions[0m
+    OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+    SoftHSM 2.6.1
+    Vault v2.2.2 (c56e7e670bd8c79104c27b6c10138226538a6db2), built 2026-11-11T13:53:02Z
+    [0;32m[PASS][0m OpenSSL available
+    [0;32m[PASS][0m SoftHSM2 available
+    [0;32m[PASS][0m pkcs11-tool available
+    [0;32m[PASS][0m Vault available
+
+[1;34m=== Phase 1: Two-tier PKI with OpenSSL ===[0m
+[0;36m--> Create Root CA (RSA 4096, 10 years)[0m
+[0;36m--> Create Issuing Intermediate CA (RSA 3072, 5 years) signed by the Root[0m
+    [0;32m[PASS][0m Root CA is self-signed and valid
+    [0;32m[PASS][0m Intermediate chains to the Root
+    [0;32m[PASS][0m Intermediate is restricted (pathlen:0)
+[0;36m--> Issue server certificates (a small 'certificate estate' to manage)[0m
+    app: notAfter=Feb 24 09:18:45 2027 GMT
+    payments-api: notAfter=Dec  1 09:18:45 2026 GMT
+    legacy-portal: notAfter=Nov 24 09:18:45 2026 GMT
+    old-intranet: notAfter=Feb 24 09:18:45 2027 GMT
+    [0;32m[PASS][0m app.maple.local verifies against the chain
+    [0;32m[PASS][0m SAN carries the DNS name
+    [0;32m[PASS][0m Key matches certificate (public key compare)
+    [0;32m[PASS][0m Expired certificate is rejected
+[0;36m--> Revoke old-intranet (reason: keyCompromise) and publish a CRL[0m
+    Serial Number: 1003
+    Revocation Date: Nov 26 09:18:45 2026 GMT
+    Key Compromise
+    [0;32m[PASS][0m Revoked certificate fails CRL check
+    [0;32m[PASS][0m Good certificate passes CRL check
+[0;36m--> Deploy certificates to the monitored cert store[0m
+[0;36m--> CA database (index.txt) - the issuance and revocation record[0m
+    V	270224091845Z		1000	unknown	/O=Maple Lab/CN=app.maple.local
+    V	261201091845Z		1001	unknown	/O=Maple Lab/CN=payments-api.maple.local
+    V	261124091845Z		1002	unknown	/O=Maple Lab/CN=legacy-portal.maple.local
+    R	270224091845Z	261126091845Z,keyCompromise	1003	unknown	/O=Maple Lab/CN=old-intranet.maple.local
+    Evidence written: evidence/pki_inventory.md
+
+[1;34m=== Phase 2: HSM key management (SoftHSM2 / PKCS#11) ===[0m
+    PKCS#11 module: /usr/lib/softhsm/libsofthsm2.so
+[0;36m--> Initialise token 'maple-token' (Security Officer PIN + User PIN = split roles)[0m
+    Slot 0 has a free/uninitialized token.
+    The token has been initialized and is reassigned to slot 1878226676
+[0;36m--> Generate an RSA-2048 signing key pair INSIDE the HSM[0m
+[0;36m--> Generate an AES-256 data-encryption key INSIDE the HSM[0m
+[0;36m--> List objects on the token[0m
+    Private Key Object; RSA 
+      label:      maple-signing-key-v1
+      ID:         01
+      Usage:      decrypt, sign, signRecover, unwrap
+      Access:     sensitive, always sensitive, never extractable, local
+    Public Key Object; RSA 2048 bits
+      label:      maple-signing-key-v1
+      ID:         01
+      Usage:      encrypt, verify, verifyRecover, wrap
+      Access:     local
+    Secret Key Object; AES length 32
+      label:      maple-dek-v1
+      ID:         10
+      Usage:      encrypt, decrypt, sign, verify, wrap, unwrap
+      Access:     sensitive, always sensitive, never extractable, local
+[0;36m--> Sign a payment batch file with the HSM private key[0m
+[0;36m--> Export ONLY the public key and verify the signature outside the HSM with OpenSSL[0m
+    [0;32m[PASS][0m Signature verifies with the public key
+    [0;32m[PASS][0m Tampered batch file fails verification
+[0;36m--> Controls: the private key cannot be exported, and a wrong PIN is refused[0m
+    [0;32m[PASS][0m Private key export is blocked (sensitive / non-extractable)
+    [0;32m[PASS][0m Login with a wrong PIN is refused
+[0;36m--> Key rotation: create v2 signing key; v1 kept for verifying old signatures[0m
+    [0;32m[PASS][0m Token now holds signing keys v1 and v2
+    Evidence written: evidence/hsm_inventory.md
+
+[1;34m=== Phase 3: HashiCorp Vault ===[0m
+[0;36m--> Start Vault dev server on 127.0.0.1:8200[0m
+    [0;32m[PASS][0m Vault is up and unsealed
+[0;36m--> Enable a file audit device (every request is logged - audit evidence)[0m
+    [0;32m[PASS][0m Audit device enabled
+[0;36m--> Secrets: store, version and read an application secret (KV v2)[0m
+    current version: 2
+    [0;32m[PASS][0m Secret rotated to version 2
+    [0;32m[PASS][0m Version 1 still retrievable (rollback)
+[0;36m--> Least privilege: a read-only policy for the payments app[0m
+[0;36m--> Machine identity: AppRole issues short-lived tokens (10 min TTL)[0m
+    [0;32m[PASS][0m App token can READ its secret
+    [0;32m[PASS][0m App token CANNOT WRITE the secret
+    [0;32m[PASS][0m App token CANNOT read other teams' secrets
+    [0;32m[PASS][0m App token expires within 10 minutes
+    [0;32m[PASS][0m Revoked app token is refused
+[0;36m--> Key management: Transit encryption key - encrypt, rotate, rewrap[0m
+    ciphertext v1: vault:v1:IxQFdTfOEX/H3PIFoVmYjvrZCm0Hgxo...
+    rewrapped  v2: vault:v2:tGHy43CwU2Nl4ZfZkEEg9nP9qrbi5Ku...
+    [0;32m[PASS][0m Key rotated to version 2
+    [0;32m[PASS][0m Rewrapped ciphertext uses key v2
+    [0;32m[PASS][0m Decrypts back to the original value
+    [0;32m[PASS][0m Old v1 ciphertext refused after min_decryption_version=2
+[0;36m--> Vault PKI: root + intermediate CA, role, issue short-lived cert, revoke[0m
+WARNING! The following warnings were returned from Vault:
+
+  * This mount hasn't configured any authority information access (AIA)
+  fields; this may make it harder for systems to find missing certificates
+  in the chain or to validate revocation status of certificates. Consider
+  updating /config/urls or the newly generated issuer with this information.
+
+    issued vault-api.maple.local serial 36:48:84:6d:24:88:7f:aa:be:8f:16:86:a3:b8:97:43:e3:de:dc:42, notAfter=Nov 27 09:18:48 2026 GMT
+    [0;32m[PASS][0m Vault-issued cert chains to the Vault root
+    [0;32m[PASS][0m Role blocks names outside maple.local
+    [0;32m[PASS][0m Revoked serial appears on Vault's CRL
+    vault-api cert deployed to the monitored cert store
+[0;36m--> Stop Vault (dev mode is in-memory: everything above disappears)[0m
+    Audit log: evidence/vault_audit.log (106 entries, secrets HMAC-hashed)
+
+[1;34m=== Phase 4: Certificate lifecycle automation ===[0m
+[0;36m--> Scan 1 - report only (what would an on-call analyst see?)[0m
+    CERTIFICATE                 STATUS       DAYS  ACTION
+    app.maple.local             OK           90.0  
+    legacy-portal.maple.local   EXPIRED      -2.0  RENEW: run with --renew
+    old-intranet.maple.local    REVOKED      90.0  INCIDENT: revoked cert still deployed - remove and investigate (no auto-renew)
+    payments-api.maple.local    CRITICAL      5.0  RENEW: run with --renew
+    vault-api.maple.local       CRITICAL      1.0  TICKET: renew via owning platform (e.g. Vault PKI)
+    
+    Report: evidence/cert_inventory_before.csv
+    [0;32m[PASS][0m Monitor alerts (exit 2) while lab certs are expiring/expired
+[0;36m--> Scan 2 - with --renew (auto re-key + renew + validate + archive)[0m
+    CERTIFICATE                 STATUS       DAYS  ACTION
+    app.maple.local             OK           90.0  
+    legacy-portal.maple.local   EXPIRED      -2.0  AUTO-RENEWED: re-keyed, new serial 1004, old pair archived
+    old-intranet.maple.local    REVOKED      90.0  INCIDENT: revoked cert still deployed - remove and investigate (no auto-renew)
+    payments-api.maple.local    CRITICAL      5.0  AUTO-RENEWED: re-keyed, new serial 1005, old pair archived
+    vault-api.maple.local       CRITICAL      1.0  TICKET: renew via owning platform (e.g. Vault PKI)
+    
+    Report: evidence/cert_inventory_after.csv
+    [0;32m[PASS][0m No lab-CA certificate left CRITICAL or EXPIRED (exit 0)
+    [0;32m[PASS][0m Renewed payments-api cert verifies against the chain
+    [0;32m[PASS][0m Renewed cert matches its new private key
+    [0;32m[PASS][0m Old certificate/key pairs were archived, not deleted
+    [0;32m[PASS][0m Revoked cert was NOT auto-renewed (flagged as incident)
+
+[1;34m=== Phase 5: TLS troubleshooting drills ===[0m
+[0;36m--> 1. Incomplete chain - server does not send the intermediate[0m
+    before: 21 (unable to verify the first certificate)
+    after:  0 (ok)
+    [0;32m[PASS][0m Diagnosed as error 21/20 (unable to verify / no local issuer)
+    [0;32m[PASS][0m Fixed by serving the full chain (code 0)
+[0;36m--> 2. Expired certificate[0m
+    before: 10 (certificate has expired)
+    after:  0 (ok)
+    [0;32m[PASS][0m Diagnosed as error 10 (certificate has expired)
+    [0;32m[PASS][0m Fixed by deploying a renewed cert (code 0)
+[0;36m--> 3. Hostname mismatch - client connects to a name the cert does not cover[0m
+    before: 62 (hostname mismatch)
+    after:  0 (ok)
+    [0;32m[PASS][0m Diagnosed as error 62 (hostname mismatch)
+    [0;32m[PASS][0m Fixed by issuing a cert with the correct SAN (code 0)
+[0;36m--> 4. Untrusted self-signed certificate[0m
+    before: 18 (self-signed certificate)
+    after:  0 (ok)
+    [0;32m[PASS][0m Diagnosed as error 18 (self-signed certificate)
+    [0;32m[PASS][0m Fixed by using a CA-issued certificate (code 0)
+[0;36m--> 5. Revoked certificate still in service (CRL check)[0m
+    before: error 23 at 0 depth lookup: certificate revoked
+    after:  intranet-new.cert.pem: OK
+    [0;32m[PASS][0m Diagnosed as error 23 (certificate revoked)
+    [0;32m[PASS][0m Fixed by re-issuing with a new key (OK)
+[0;36m--> 6. Private key does not match certificate (service will not start)[0m
+    before: cert pubkey dbbeea7ef4e78f10 != key pubkey 3fe8c568ab2aa4de
+    after:  cert pubkey dbbeea7ef4e78f10 == key pubkey dbbeea7ef4e78f10
+    [0;32m[PASS][0m Server refused to start with mismatched key
+    [0;32m[PASS][0m Fixed by pairing the correct key
+    Evidence written: evidence/tls_breakfix.md

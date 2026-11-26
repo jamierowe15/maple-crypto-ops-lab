@@ -1,0 +1,52 @@
+2026-11-26T09:18:44Z	install	PASS	OpenSSL available
+2026-11-26T09:18:44Z	install	PASS	SoftHSM2 available
+2026-11-26T09:18:44Z	install	PASS	pkcs11-tool available
+2026-11-26T09:18:44Z	install	PASS	Vault available
+2026-11-26T09:18:44Z	pki	PASS	Root CA is self-signed and valid
+2026-11-26T09:18:44Z	pki	PASS	Intermediate chains to the Root
+2026-11-26T09:18:44Z	pki	PASS	Intermediate is restricted (pathlen:0)
+2026-11-26T09:18:45Z	pki	PASS	app.maple.local verifies against the chain
+2026-11-26T09:18:45Z	pki	PASS	SAN carries the DNS name
+2026-11-26T09:18:45Z	pki	PASS	Key matches certificate (public key compare)
+2026-11-26T09:18:45Z	pki	PASS	Expired certificate is rejected
+2026-11-26T09:18:45Z	pki	PASS	Revoked certificate fails CRL check
+2026-11-26T09:18:45Z	pki	PASS	Good certificate passes CRL check
+2026-11-26T09:18:45Z	hsm	PASS	Signature verifies with the public key
+2026-11-26T09:18:45Z	hsm	PASS	Tampered batch file fails verification
+2026-11-26T09:18:45Z	hsm	PASS	Private key export is blocked (sensitive / non-extractable)
+2026-11-26T09:18:45Z	hsm	PASS	Login with a wrong PIN is refused
+2026-11-26T09:18:45Z	hsm	PASS	Token now holds signing keys v1 and v2
+2026-11-26T09:18:46Z	vault	PASS	Vault is up and unsealed
+2026-11-26T09:18:46Z	vault	PASS	Audit device enabled
+2026-11-26T09:18:46Z	vault	PASS	Secret rotated to version 2
+2026-11-26T09:18:47Z	vault	PASS	Version 1 still retrievable (rollback)
+2026-11-26T09:18:47Z	vault	PASS	App token can READ its secret
+2026-11-26T09:18:47Z	vault	PASS	App token CANNOT WRITE the secret
+2026-11-26T09:18:47Z	vault	PASS	App token CANNOT read other teams' secrets
+2026-11-26T09:18:47Z	vault	PASS	App token expires within 10 minutes
+2026-11-26T09:18:47Z	vault	PASS	Revoked app token is refused
+2026-11-26T09:18:48Z	vault	PASS	Key rotated to version 2
+2026-11-26T09:18:48Z	vault	PASS	Rewrapped ciphertext uses key v2
+2026-11-26T09:18:48Z	vault	PASS	Decrypts back to the original value
+2026-11-26T09:18:48Z	vault	PASS	Old v1 ciphertext refused after min_decryption_version=2
+2026-11-26T09:18:48Z	vault	PASS	Vault-issued cert chains to the Vault root
+2026-11-26T09:18:48Z	vault	PASS	Role blocks names outside maple.local
+2026-11-26T09:18:48Z	vault	PASS	Revoked serial appears on Vault's CRL
+2026-11-26T09:18:49Z	lifecycle	PASS	Monitor alerts (exit 2) while lab certs are expiring/expired
+2026-11-26T09:18:49Z	lifecycle	PASS	No lab-CA certificate left CRITICAL or EXPIRED (exit 0)
+2026-11-26T09:18:49Z	lifecycle	PASS	Renewed payments-api cert verifies against the chain
+2026-11-26T09:18:49Z	lifecycle	PASS	Renewed cert matches its new private key
+2026-11-26T09:18:49Z	lifecycle	PASS	Old certificate/key pairs were archived, not deleted
+2026-11-26T09:18:49Z	lifecycle	PASS	Revoked cert was NOT auto-renewed (flagged as incident)
+2026-11-26T09:18:50Z	tls	PASS	Diagnosed as error 21/20 (unable to verify / no local issuer)
+2026-11-26T09:18:50Z	tls	PASS	Fixed by serving the full chain (code 0)
+2026-11-26T09:18:50Z	tls	PASS	Diagnosed as error 10 (certificate has expired)
+2026-11-26T09:18:50Z	tls	PASS	Fixed by deploying a renewed cert (code 0)
+2026-11-26T09:18:51Z	tls	PASS	Diagnosed as error 62 (hostname mismatch)
+2026-11-26T09:18:51Z	tls	PASS	Fixed by issuing a cert with the correct SAN (code 0)
+2026-11-26T09:18:52Z	tls	PASS	Diagnosed as error 18 (self-signed certificate)
+2026-11-26T09:18:52Z	tls	PASS	Fixed by using a CA-issued certificate (code 0)
+2026-11-26T09:18:52Z	tls	PASS	Diagnosed as error 23 (certificate revoked)
+2026-11-26T09:18:52Z	tls	PASS	Fixed by re-issuing with a new key (OK)
+2026-11-26T09:18:53Z	tls	PASS	Server refused to start with mismatched key
+2026-11-26T09:18:53Z	tls	PASS	Fixed by pairing the correct key

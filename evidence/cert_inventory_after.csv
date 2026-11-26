@@ -1,0 +1,6 @@
+name,cn,serial,issuer,not_after,days_left,status,owner,action,status_after,days_left_after
+app,app.maple.local,1000,"CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",2027-02-24 09:18 UTC,90.0,OK,lab-ca,,OK,90.0
+legacy-portal,legacy-portal.maple.local,1002,"CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",2026-11-24 09:18 UTC,-2.0,EXPIRED,lab-ca,"AUTO-RENEWED: re-keyed, new serial 1004, old pair archived",OK,90.0
+old-intranet,old-intranet.maple.local,1003,"CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",2027-02-24 09:18 UTC,90.0,REVOKED,lab-ca,INCIDENT: revoked cert still deployed - remove and investigate (no auto-renew),REVOKED,90.0
+payments-api,payments-api.maple.local,1001,"CN=Maple Lab Issuing CA 1,O=Maple Lab,C=CA",2026-12-01 09:18 UTC,5.0,CRITICAL,lab-ca,"AUTO-RENEWED: re-keyed, new serial 1005, old pair archived",OK,90.0
+vault-api,vault-api.maple.local,3648846D24887FAABE8F1686A3B89743E3DEDC42,CN=Maple Vault Issuing CA,2026-11-27 09:18 UTC,1.0,CRITICAL,external,TICKET: renew via owning platform (e.g. Vault PKI),CRITICAL,1.0
