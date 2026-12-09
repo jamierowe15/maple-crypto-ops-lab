@@ -1,3 +1,15 @@
+<!-- polish:hero:start -->
+<p align="center"><img src=".github/assets/banner.svg" alt="Maple Crypto Ops Lab" width="100%"></p>
+<p align="center">
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/maple-crypto-ops-lab?style=flat-square">
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/maple-crypto-ops-lab?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+</p>
+<p align="center"><b>Cryptographic services lab - OpenSSL CA, SoftHSM2, HashiCorp Vault, certificate auto-renewal and TLS break-fix drills</b></p>
+<p align="center"><code>Python</code></p>
+<!-- polish:hero:end -->
+
+
 # Maple Crypto Ops Lab
 
 A hands-on lab covering the day-to-day work of an enterprise **cryptographic services** team: PKI and certificate lifecycle management, HSM key management, secrets management with HashiCorp Vault, lifecycle automation, and TLS incident troubleshooting.
