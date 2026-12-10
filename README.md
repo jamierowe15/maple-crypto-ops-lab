@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <!-- polish:hero:start -->
 <p align="center"><img src=".github/assets/banner.svg" alt="Maple Crypto Ops Lab" width="100%"></p>
 <p align="center">
@@ -19,7 +21,21 @@ One command builds everything, runs **30+ automated checks**, and writes audit-s
 ./run_lab.sh
 ```
 
-## What the lab covers
+<!-- polish:toc:start -->
+## 📑 Contents
+
+- [What the lab covers](#-what-the-lab-covers)
+- [Running it on Windows (WSL2)](#-running-it-on-windows-wsl2)
+- [Evidence produced](#-evidence-produced)
+- [Scheduling the monitor](#-scheduling-the-monitor)
+- [Scope and honest limits](#-scope-and-honest-limits)
+- [Repository layout](#-repository-layout)
+- [Related labs](#-related-labs)
+- [Roadmap](#-roadmap)
+- [License](#-license)
+<!-- polish:toc:end -->
+
+## 🔹 What the lab covers
 
 | Phase | Script | What it does | Operations skill |
 |---|---|---|---|
@@ -30,7 +46,7 @@ One command builds everything, runs **30+ automated checks**, and writes audit-s
 | 5. TLS drills | `scripts/05_tls_breakfix.sh` | Six live break/fix scenarios on a real TLS server: missing intermediate, expired certificate, hostname mismatch, self-signed certificate, revoked certificate, key mismatch | Troubleshooting, incident response |
 | Runbook | `docs/RUNBOOK_TLS_TROUBLESHOOTING.md` | Triage table by `Verify return code`, fix and verify steps, escalation, audit close-out checklist | Operational procedures, audit evidence |
 
-## Running it on Windows (WSL2)
+## 🔹 Running it on Windows (WSL2)
 
 1. In PowerShell **as Administrator**, run `wsl --install`, restart, and create your Ubuntu username and password.
 2. Open **Ubuntu** and work in your Linux home folder, not under `/mnt/c`:
@@ -48,7 +64,7 @@ One command builds everything, runs **30+ automated checks**, and writes audit-s
 
 Also runs on any Ubuntu 22.04 or 24.04 machine or VM.
 
-## Evidence produced
+## 📊 Evidence produced
 
 | File | Contents |
 |---|---|
@@ -60,7 +76,7 @@ Also runs on any Ubuntu 22.04 or 24.04 machine or VM.
 | `evidence/tls_breakfix.md` | Symptom and fix for each TLS drill |
 | `evidence/run_*.log` | Full console log |
 
-## Scheduling the monitor
+## 🔹 Scheduling the monitor
 
 ```cron
 0 6 * * *  /home/<you>/maple-crypto-ops-lab/scripts/04_cert_monitor.py --renew >> /home/<you>/maple-crypto-ops-lab/evidence/cert_monitor_cron.log 2>&1
@@ -68,14 +84,14 @@ Also runs on any Ubuntu 22.04 or 24.04 machine or VM.
 
 The script exits `2` if any certificate is still CRITICAL or EXPIRED after the run, so a scheduler or monitoring tool can raise an alert.
 
-## Scope and honest limits
+## 📝 Scope and honest limits
 
 - **Vault runs in dev mode:** in memory, auto-unsealed, with a fixed root token. Production Vault uses persistent storage, unseal or auto-unseal (often backed by an HSM), TLS listeners and no root token in daily use.
 - **SoftHSM2 is a software HSM.** It uses the same PKCS#11 interface as network HSMs such as Thales Luna, so the key-management workflow carries over. It has no tamper-resistant hardware, partitions or HA groups. **Payment HSMs** (for example payShield) use their own host command set for PIN and card keys and are out of scope.
 - **Enterprise certificate platforms** (for example Venafi) are not included. `04_cert_monitor.py` reproduces their core loop on a small scale: discover, inventory, alert, renew, validate, archive.
 - **PINs, tokens and passwords in this repo are lab-only values.** All keys are generated at run time in `work/`, which git ignores.
 
-## Repository layout
+## 📁 Repository layout
 
 ```
 run_lab.sh                      one-command runner + summary
@@ -88,6 +104,23 @@ evidence/                       generated reports (committed as proof of a run)
 work/                           generated keys and certs (git-ignored)
 ```
 
-## Related labs
+## 🔹 Related labs
 
 - [maple-ops-automation-lab](https://github.com/jamierowe15/zos-ops-automation-lab): REXX monitoring, automated recovery and a DR runbook on IBM Z
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] More attack-path scenarios and detections
+- [ ] One-click evidence export for audits
+- [ ] Alert forwarding to a SIEM
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
