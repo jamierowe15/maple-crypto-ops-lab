@@ -9,7 +9,6 @@
 <p align="center"><code>Python</code></p>
 <!-- polish:hero:end -->
 
-
 # Maple Crypto Ops Lab
 
 A hands-on lab covering the day-to-day work of an enterprise **cryptographic services** team: PKI and certificate lifecycle management, HSM key management, secrets management with HashiCorp Vault, lifecycle automation, and TLS incident troubleshooting.
@@ -91,4 +90,4 @@ work/                           generated keys and certs (git-ignored)
 
 ## Related labs
 
-- [maple-ops-automation-lab](https://github.com/jamierowe15/maple-ops-automation-lab): REXX monitoring, automated recovery and a DR runbook on IBM Z
+- [maple-ops-automation-lab](https://github.com/jamierowe15/zos-ops-automation-lab): REXX monitoring, automated recovery and a DR runbook on IBM Z
