@@ -21,6 +21,11 @@ One command builds everything, runs **30+ automated checks**, and writes audit-s
 ./run_lab.sh
 ```
 
+<!-- polish:demo:start -->
+<p align="center"><img src=".github/assets/terminal.svg" alt="Lab run: every check passing" width="85%"></p>
+<p align="center"><sub>Real results from <a href="evidence/SUMMARY.md"><code>evidence/SUMMARY.md</code></a></sub></p>
+<!-- polish:demo:end -->
+
 <!-- polish:toc:start -->
 ## 📑 Contents
 
@@ -31,6 +36,7 @@ One command builds everything, runs **30+ automated checks**, and writes audit-s
 - [Scope and honest limits](#-scope-and-honest-limits)
 - [Repository layout](#-repository-layout)
 - [Related labs](#-related-labs)
+- [Architecture diagram](#-architecture-diagram)
 - [Roadmap](#-roadmap)
 - [License](#-license)
 <!-- polish:toc:end -->
@@ -107,6 +113,20 @@ work/                           generated keys and certs (git-ignored)
 ## 🔹 Related labs
 
 - [maple-ops-automation-lab](https://github.com/jamierowe15/zos-ops-automation-lab): REXX monitoring, automated recovery and a DR runbook on IBM Z
+
+<!-- polish:diagram -->
+## 🏗️ Architecture diagram
+
+```mermaid
+flowchart LR
+  RUN["run_lab.sh"] --> PKI["01 PKI: OpenSSL root + issuing CA, CRL"]
+  PKI --> HSM["02 HSM: SoftHSM2 over PKCS 11, key rotation"]
+  HSM --> V["03 Vault: KV v2, AppRole, Transit, PKI, audit"]
+  V --> AUTO["04 Cert monitor: classify, auto re-key and renew"]
+  AUTO --> TLS["05 TLS break/fix: 6 live drills"]
+  TLS --> EV[("evidence/: 30+ checks, inventories, audit log")]
+  RB["TLS troubleshooting runbook"] -.-> TLS
+```
 
 <!-- polish:roadmap -->
 ## 🗺️ Roadmap
