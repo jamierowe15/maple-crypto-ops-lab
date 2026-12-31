@@ -30,7 +30,7 @@ def main():
     for page in (ROOT / name for name in names if name):
         for match in LINK.finditer(CODE.sub("", page.read_text("utf-8"))):
             link = match[1] or match[2]
-            if re.match(r"[a-z]+:", link):
+            if re.match(r"[a-z]+:|(\.\./)+actions/", link):
                 continue
             checked += 1
             path, _, anchor = unquote(link).partition("#")

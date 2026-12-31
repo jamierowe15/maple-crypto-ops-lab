@@ -1,146 +1,152 @@
-<a id="readme-top"></a>
+<a href="docs/tour/drills.md"><img src="docs/images/banner.svg" alt="Maple Crypto Ops Lab. Keys, certificates and secrets. Six ways it breaks. Can you read the error?" width="100%"></a>
 
-<!-- polish:hero:start -->
-<p align="center"><img src=".github/assets/banner.svg" alt="Maple Crypto Ops Lab" width="100%"></p>
 <p align="center">
-  <img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/maple-crypto-ops-lab?style=flat-square">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/maple-crypto-ops-lab?style=flat-square">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="docs/tour/trust.md"><img alt="Take the call" src="docs/images/ui/button-oncall.svg" height="52"></a>
+  <a href="https://github.com/jamierowe15/maple-crypto-ops-lab/actions/workflows/lab.yml"><img alt="See it run" src="docs/images/ui/button-run.svg" height="52"></a>
+  <a href="docs/RUNBOOK_TLS_TROUBLESHOOTING.md"><img alt="Open the runbook" src="docs/images/ui/button-runbook.svg" height="52"></a>
 </p>
-<p align="center"><b>Cryptographic services lab - OpenSSL CA, SoftHSM2, HashiCorp Vault, certificate auto-renewal and TLS break-fix drills</b></p>
-<p align="center"><code>Python</code></p>
-<!-- polish:hero:end -->
 
-# Maple Crypto Ops Lab
+<p align="center">
+  <a href="docs/built-with/linux.md"><img alt="Ubuntu Linux" src="docs/images/ui/pill-linux.svg" height="34"></a>
+  <a href="docs/built-with/linux.md"><img alt="Bash" src="docs/images/ui/pill-bash.svg" height="34"></a>
+  <a href="docs/built-with/python.md"><img alt="Python" src="docs/images/ui/pill-python.svg" height="34"></a>
+  <a href="docs/built-with/openssl.md"><img alt="OpenSSL" src="docs/images/ui/pill-openssl.svg" height="34"></a>
+  <a href="docs/built-with/softhsm.md"><img alt="SoftHSM" src="docs/images/ui/pill-hsm.svg" height="34"></a>
+  <a href="docs/built-with/vault.md"><img alt="Vault" src="docs/images/ui/pill-vault.svg" height="34"></a>
+  <a href="LICENSE"><img alt="MIT license" src="docs/images/ui/pill-license.svg" height="34"></a>
+</p>
 
-A hands-on lab covering the day-to-day work of an enterprise **cryptographic services** team: PKI and certificate lifecycle management, HSM key management, secrets management with HashiCorp Vault, lifecycle automation, and TLS incident troubleshooting.
+<p align="center">
+  <a href="https://github.com/jamierowe15/maple-crypto-ops-lab/actions/workflows/lab.yml"><img alt="Crypto lab status" src="../../actions/workflows/lab.yml/badge.svg?branch=main"></a>
+</p>
 
-One command builds everything, runs **30+ automated checks**, and writes audit-style evidence to `evidence/`.
+## <a href="docs/tour/trust.md"><img src="docs/images/ui/head-story.svg" width="38" align="center" alt=""></a> Your phone rings
 
-```bash
-./run_lab.sh
-```
-
-<!-- polish:demo:start -->
-<p align="center"><img src=".github/assets/terminal.svg" alt="Lab run: every check passing" width="85%"></p>
-<p align="center"><sub>Real results from <a href="evidence/SUMMARY.md"><code>evidence/SUMMARY.md</code></a></sub></p>
-<!-- polish:demo:end -->
-
-<!-- polish:toc:start -->
-## 📑 Contents
-
-- [What the lab covers](#-what-the-lab-covers)
-- [Running it on Windows (WSL2)](#-running-it-on-windows-wsl2)
-- [Evidence produced](#-evidence-produced)
-- [Scheduling the monitor](#-scheduling-the-monitor)
-- [Scope and honest limits](#-scope-and-honest-limits)
-- [Repository layout](#-repository-layout)
-- [Related labs](#-related-labs)
-- [Architecture diagram](#-architecture-diagram)
-- [Roadmap](#-roadmap)
-- [License](#-license)
-<!-- polish:toc:end -->
-
-## 🔹 What the lab covers
-
-| Phase | Script | What it does | Operations skill |
-|---|---|---|---|
-| 1. PKI | `scripts/01_ca.sh` | Two-tier PKI with OpenSSL: RSA-4096 root, `pathlen:0` issuing CA, server certificates with SANs, revocation (`keyCompromise`), CRL publication | Certificate lifecycle management |
-| 2. HSM | `scripts/02_hsm.sh` | SoftHSM2 token over **PKCS#11**: RSA and AES keys generated inside the token, signing a payment batch, tamper detection, blocked private-key export, wrong-PIN refusal, key rotation (v1 → v2) | Cryptographic key lifecycle, HSM administration |
-| 3. Vault | `scripts/03_vault.sh` | KV v2 secret versioning and rollback, least-privilege policy, AppRole machine logins with 10-minute tokens, Transit encryption with key rotation, rewrap and `min_decryption_version`, Vault PKI (root + intermediate, role restrictions, revocation and CRL), file audit device | Secrets management, encryption as a service |
-| 4. Automation | `scripts/04_cert_monitor.py` | Scans the certificate store, classifies each certificate (OK / WARN / CRITICAL / EXPIRED / REVOKED), writes CSV and JSON inventory, **auto re-keys and renews** expiring certificates, validates them before deploying, archives old pairs, and raises incidents for revoked or externally issued certificates | Lifecycle automation, monitoring |
-| 5. TLS drills | `scripts/05_tls_breakfix.sh` | Six live break/fix scenarios on a real TLS server: missing intermediate, expired certificate, hostname mismatch, self-signed certificate, revoked certificate, key mismatch | Troubleshooting, incident response |
-| Runbook | `docs/RUNBOOK_TLS_TROUBLESHOOTING.md` | Triage table by `Verify return code`, fix and verify steps, escalation, audit close-out checklist | Operational procedures, audit evidence |
-
-## 🔹 Running it on Windows (WSL2)
-
-1. In PowerShell **as Administrator**, run `wsl --install`, restart, and create your Ubuntu username and password.
-2. Open **Ubuntu** and work in your Linux home folder, not under `/mnt/c`:
-
-   ```bash
-   cd ~
-   git clone https://github.com/jamierowe15/maple-crypto-ops-lab.git
-   cd maple-crypto-ops-lab
-   chmod +x run_lab.sh scripts/*
-   ./run_lab.sh
-   ```
-
-3. The first run asks for your Ubuntu password once, to install OpenSSL, SoftHSM2, OpenSC and Vault from the official HashiCorp apt repository. Later runs: `./run_lab.sh --no-install`.
-4. Run a single phase with `./run_lab.sh hsm`, `./run_lab.sh vault tls`, and so on.
-
-Also runs on any Ubuntu 22.04 or 24.04 machine or VM.
-
-## 📊 Evidence produced
-
-| File | Contents |
-|---|---|
-| `evidence/SUMMARY.md` | Every check with PASS / FAIL / SKIP; tool versions |
-| `evidence/pki_inventory.md` | CA database (issued, revoked, expired) and the CRL |
-| `evidence/hsm_inventory.md` | Token and key objects with their access attributes |
-| `evidence/vault_audit.log` | Vault audit trail of every request (secret values HMAC-hashed) |
-| `evidence/cert_inventory_before.csv` / `_after.csv` | Certificate estate before and after automated renewal |
-| `evidence/tls_breakfix.md` | Symptom and fix for each TLS drill |
-| `evidence/run_*.log` | Full console log |
-
-## 🔹 Scheduling the monitor
-
-```cron
-0 6 * * *  /home/<you>/maple-crypto-ops-lab/scripts/04_cert_monitor.py --renew >> /home/<you>/maple-crypto-ops-lab/evidence/cert_monitor_cron.log 2>&1
-```
-
-The script exits `2` if any certificate is still CRITICAL or EXPIRED after the run, so a scheduler or monitoring tool can raise an alert.
-
-## 📝 Scope and honest limits
-
-- **Vault runs in dev mode:** in memory, auto-unsealed, with a fixed root token. Production Vault uses persistent storage, unseal or auto-unseal (often backed by an HSM), TLS listeners and no root token in daily use.
-- **SoftHSM2 is a software HSM.** It uses the same PKCS#11 interface as network HSMs such as Thales Luna, so the key-management workflow carries over. It has no tamper-resistant hardware, partitions or HA groups. **Payment HSMs** (for example payShield) use their own host command set for PIN and card keys and are out of scope.
-- **Enterprise certificate platforms** (for example Venafi) are not included. `04_cert_monitor.py` reproduces their core loop on a small scale: discover, inventory, alert, renew, validate, archive.
-- **PINs, tokens and passwords in this repo are lab-only values.** All keys are generated at run time in `work/`, which git ignores.
-
-## 📁 Repository layout
+The payments site worked yesterday. This morning, every customer sees a warning. You connect to it and get one line back:
 
 ```
-run_lab.sh                      one-command runner + summary
-scripts/common.sh               shared helpers (PASS/FAIL checks, evidence)
-scripts/00_install.sh           tool installation
-scripts/01_ca.sh ... 05_*.sh    lab phases
-scripts/04_cert_monitor.py      lifecycle automation (Python stdlib + openssl)
-docs/RUNBOOK_TLS_TROUBLESHOOTING.md
-evidence/                       generated reports (committed as proof of a run)
-work/                           generated keys and certs (git-ignored)
+Verify return code: 21 (unable to verify the first certificate)
 ```
 
-## 🔹 Related labs
+The certificate has not expired. The name is right. Nobody revoked it.
 
-- [maple-ops-automation-lab](https://github.com/jamierowe15/zos-ops-automation-lab): REXX monitoring, automated recovery and a DR runbook on IBM Z
+**So what is broken?**
 
-<!-- polish:diagram -->
-## 🏗️ Architecture diagram
+<p align="center">
+  <a href="docs/tour/trust.md"><img alt="Take the call" src="docs/images/ui/button-oncall.svg" height="52"></a>
+</p>
+
+**Maple Crypto Ops** is the daily work of the team that looks after a bank's keys and certificates, in one lab. It builds the certificate authorities, keeps keys in a safe, lends out secrets, renews what is about to expire, and breaks secure connections six ways on purpose, to repair them again.
+
+*Maple is a made-up bank. Every key and password here is for practice only.*
+
+## <a href="docs/tour/trust.md"><img src="docs/images/ui/head-inside.svg" width="38" align="center" alt=""></a> Look inside
+
+<table>
+<tr>
+<td width="25%" align="center" valign="top"><a href="docs/tour/trust.md"><img src="docs/images/ui/tile-trust.svg" width="160" alt="Build trust"></a><br>Why does the middle one matter?</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/drills.md"><img src="docs/images/ui/tile-drills.svg" width="160" alt="Break it"></a><br>Six errors. Can you name each fault?</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/stolen.md"><img src="docs/images/ui/tile-stolen.svg" width="160" alt="A stolen key"></a><br>It passes every check but one</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/renew.md"><img src="docs/images/ui/tile-renew.svg" width="160" alt="Renew it"></a><br>Two were left alone on purpose</td>
+</tr>
+<tr>
+<td width="25%" align="center" valign="top"><a href="docs/tour/hsm.md"><img src="docs/images/ui/tile-hsm.svg" width="160" alt="Lock it away"></a><br>The right PIN is still not enough</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/secrets.md"><img src="docs/images/ui/tile-secrets.svg" width="160" alt="Lend a secret"></a><br>Yours for ten minutes</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/rotate.md"><img src="docs/images/ui/tile-rotate.svg" width="160" alt="Change the lock"></a><br>A new key, and nobody saw the data</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/prove.md"><img src="docs/images/ui/tile-prove.svg" width="160" alt="Prove it"></a><br>52 checks from an empty machine</td>
+</tr>
+</table>
+
+## <a href="docs/tour/renew.md"><img src="docs/images/ui/head-estate.svg" width="38" align="center" alt=""></a> Before anyone noticed
+
+<a href="docs/tour/renew.md"><img src="docs/images/estate.svg" width="100%" alt="Five certificates before and after the monitor ran. Two were renewed."></a>
+
+One certificate had already expired. Another had five days left. The monitor replaced both, and knew which ones to leave alone.
+
+## <a href="https://github.com/jamierowe15/maple-crypto-ops-lab/actions/workflows/lab.yml"><img src="docs/images/ui/head-try.svg" width="38" align="center" alt=""></a> Try it
+
+<p align="center">
+  <a href="docs/tour/trust.md"><img alt="Take the call" src="docs/images/ui/try-oncall.svg" width="49%"></a>
+  <a href="docs/tour/drills.md"><img alt="Name the fault" src="docs/images/ui/try-drills.svg" width="49%"></a>
+  <a href="https://github.com/jamierowe15/maple-crypto-ops-lab/actions/workflows/lab.yml"><img alt="See it run on GitHub" src="docs/images/ui/try-runs.svg" width="49%"></a>
+  <a href="docs/RUNBOOK_TLS_TROUBLESHOOTING.md"><img alt="Follow the runbook" src="docs/images/ui/try-book.svg" width="49%"></a>
+  <a href="evidence/SUMMARY.md"><img alt="Read the results" src="docs/images/ui/try-results.svg" width="49%"></a>
+  <a href="docs/built-with/linux.md"><img alt="Run it yourself" src="docs/images/ui/try-local.svg" width="49%"></a>
+</p>
+
+## <a href="docs/built-with/linux.md"><img src="docs/images/ui/head-fits.svg" width="38" align="center" alt=""></a> How it fits together
 
 ```mermaid
 flowchart LR
-  RUN["run_lab.sh"] --> PKI["01 PKI: OpenSSL root + issuing CA, CRL"]
-  PKI --> HSM["02 HSM: SoftHSM2 over PKCS 11, key rotation"]
-  HSM --> V["03 Vault: KV v2, AppRole, Transit, PKI, audit"]
-  V --> AUTO["04 Cert monitor: classify, auto re-key and renew"]
-  AUTO --> TLS["05 TLS break/fix: 6 live drills"]
-  TLS --> EV[("evidence/: 30+ checks, inventories, audit log")]
-  RB["TLS troubleshooting runbook"] -.-> TLS
+  R["run_lab.sh"] --> A["Certificate<br/>authorities"] --> M["Monitor<br/>renews"]
+  R --> H["HSM<br/>keeps keys"]
+  R --> V["Vault<br/>lends secrets"] -->|its certificate too| M
+  A --> D["Six TLS<br/>drills"]
+  M --> E[("Results")]
+  H --> E
+  V --> E
+  D --> E
+  classDef a fill:#9cc9f5,stroke:#3f7dc2,color:#0c2f5c
+  classDef b fill:#c0b8f4,stroke:#7066c6,color:#281e66
+  classDef c fill:#9ddcbd,stroke:#3f9c74,color:#0b412b
+  classDef d fill:#f8b0a0,stroke:#cd6650,color:#5b1c10
+  classDef e fill:#fac39b,stroke:#d57b46,color:#592709
+  class R e
+  class A,H,V b
+  class M,D a
+  class E c
 ```
 
-<!-- polish:roadmap -->
-## 🗺️ Roadmap
+## <a href="run_lab.sh"><img src="docs/images/ui/head-run.svg" width="38" align="center" alt=""></a> Run it yourself
 
-- [ ] More attack-path scenarios and detections
-- [ ] One-click evidence export for audits
-- [ ] Alert forwarding to a SIEM
+On Ubuntu 24.04, or on Windows inside WSL2:
 
-## 📄 License
+```bash
+git clone https://github.com/jamierowe15/maple-crypto-ops-lab.git
+cd maple-crypto-ops-lab
+./run_lab.sh
+```
+
+It asks for your password once, to install the free tools. After that, `./run_lab.sh --no-install` takes under a minute.
+
+<details>
+<summary><b>Starting from Windows</b></summary>
+<br>
+
+1. Open PowerShell as administrator, run `wsl --install`, restart, and choose a user name.
+2. Open **Ubuntu** from the Start menu.
+3. Run the three lines above in your home folder, not under `/mnt/c`.
+
+</details>
+
+<details>
+<summary><b>What is in each folder</b></summary>
+<br>
+
+| | |
+|---|---|
+| [`run_lab.sh`](run_lab.sh) | The one command |
+| [`scripts/`](scripts) | One script for each part |
+| [`docs/tour/`](docs/tour) | The story, in eight stops |
+| [`docs/RUNBOOK_TLS_TROUBLESHOOTING.md`](docs/RUNBOOK_TLS_TROUBLESHOOTING.md) | What to do when the phone rings |
+| [`evidence/`](evidence) | Results saved from a real run |
+| `work/` | Keys made during a run. Never uploaded |
+
+</details>
+
+## <a href="docs/built-with/softhsm.md"><img src="docs/images/ui/head-limits.svg" width="38" align="center" alt=""></a> What it is not
+
+- **Vault runs in practice mode**, in memory, with a fixed master login. A real one does neither.
+- **SoftHSM is software.** It works like the hardware from the outside, without the armour.
+- **Large certificate platforms** such as Venafi are not here. The monitor does the same job in miniature.
+
+## <a href="docs/RUNBOOK_TLS_TROUBLESHOOTING.md"><img src="docs/images/ui/head-more.svg" width="38" align="center" alt=""></a> Read more
+
+- [The runbook](docs/RUNBOOK_TLS_TROUBLESHOOTING.md): the first five minutes, then one section for each fault
+- [All 52 checks](evidence/SUMMARY.md), from a run on 26 November 2026
+- [Discovery Bay Patch Lab](https://github.com/jamierowe15/discovery-bay-patch-lab): keeping Linux servers patched
+- [Fort Charles PAM Lab](https://github.com/jamierowe15/fort-charles-pam-lab): looking after privileged accounts
 
 [MIT](LICENSE) © 2026 Jamie Rowe
 
-<!-- polish:footer:start -->
----
-
-<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
-<!-- polish:footer:end -->
+<!-- SPDX-License-Identifier: MIT -->

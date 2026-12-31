@@ -1,3 +1,7 @@
+<!-- SPDX-License-Identifier: MIT -->
+
+<a href="tour/drills.md"><img src="images/ui/hero-runbook.svg" width="100%" alt="Practise the six faults"></a>
+
 # Runbook: TLS and certificate incident troubleshooting
 
 **Purpose:** Diagnose and restore service when a TLS connection fails because of a certificate, chain, trust or key problem.
@@ -90,3 +94,7 @@ openssl pkey -in key.pem -pubout       | sha256sum
 - [ ] Root cause and prevention recorded in a problem ticket if this was an expiry or a repeat incident
 
 **Escalate** to the platform owner or vendor (CA, HSM, Vault) if the fix needs a CA, HSM or Vault configuration change, or if service is not restored within the SLA.
+
+---
+
+[Front page](../README.md) · [Practise the six faults](tour/drills.md)
