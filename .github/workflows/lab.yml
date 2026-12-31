@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+# Builds the whole lab from nothing on a clean Ubuntu machine and runs every check.
+name: Crypto lab
+on:
+  push:
+    branches: [main, 'try/**']
+  schedule:
+    - cron: '23 10 * * 1' # Monday mornings
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    name: Build it, break it, fix it
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run every phase
+        run: ./run_lab.sh
+      - name: Nothing may be skipped
+        run: |
+          if grep -P '\tSKIP\t' evidence/checks.tsv; then echo '::error::A phase was skipped'; exit 1; fi
+          test "$(grep -cP '\tPASS\t' evidence/checks.tsv)" -eq 52
+      - name: Show the results
+        if: always()
+        run: |
+          cat evidence/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+          { echo; cat evidence/tls_breakfix.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: No private key may reach the evidence
+        if: always()
+        run: if grep -rl 'PRIVATE KEY-----' evidence; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidence
+          path: evidence/
+  pages:
+    name: Links and scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/check_links.py
+      - run: shellcheck -S warning -e SC2034 run_lab.sh scripts/*.sh
