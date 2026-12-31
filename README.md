@@ -145,7 +145,7 @@ It asks for your password once, to install the free tools. After that, `./run_la
 - [The runbook](docs/RUNBOOK_TLS_TROUBLESHOOTING.md): the first five minutes, then one section for each fault
 - [All 52 checks](evidence/SUMMARY.md), from a run on 26 November 2026
 - [Discovery Bay Patch Lab](https://github.com/jamierowe15/discovery-bay-patch-lab): keeping Linux servers patched
-- [Fort Charles PAM Lab](https://github.com/jamierowe15/fort-charles-pam-lab): looking after privileged accounts
+- [Maple Host Release Lab](https://github.com/jamierowe15/maple-host-release-lab): one mainframe release, from build to backout
 
 [MIT](LICENSE) © 2026 Jamie Rowe
 
